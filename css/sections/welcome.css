@@ -11,32 +11,34 @@ body.is-locked { overflow: hidden; }
   place-items: center;
   padding: 24px 18px;
   overflow-y: auto;
-  background:
-    radial-gradient(90% 60% at 50% 0%, var(--bg2), transparent),
-    var(--bg);
+  overscroll-behavior: contain;
+  background: var(--glow), var(--bg);
   transition: opacity .7s ease, transform .7s ease;
 }
 .welcome[hidden] { display: none; }
-.welcome.is-leaving { opacity: 0; transform: scale(1.04); pointer-events: none; }
+.welcome:focus { outline: none; }
+.no-motion .welcome.is-leaving { opacity: 0; transform: scale(1.04); pointer-events: none; }
 
-.welcome__inner { width: min(100%, 420px); text-align: center; }
+.welcome__inner { width: min(100%, 440px); text-align: center; }
 
 .welcome__heart {
   width: 46px;
   height: 46px;
-  margin: 0 auto 10px;
+  margin: 0 auto 14px;
   fill: var(--acc);
   animation: heartbeat 1.6s ease-in-out infinite;
 }
 
 .welcome__title {
-  font-family: var(--font-hand);
-  font-size: clamp(40px, 10vw, 54px);
-  line-height: 1.05;
-  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-weight: 350;
+  font-size: clamp(46px, 11vw, 68px);
+  line-height: 1;
+  letter-spacing: -.03em;
+  margin: 0 0 12px;
   text-wrap: balance;
 }
-.welcome__sub { color: var(--soft); margin: 0 0 26px; }
+.welcome__sub { color: var(--soft); margin: 0 0 28px; }
 
 .welcome__songs { display: grid; gap: 12px; }
 
@@ -49,22 +51,29 @@ body.is-locked { overflow: hidden; }
   min-height: 76px;
   padding: 9px 12px 9px 9px;
   border: 0;
-  border-radius: 16px;
+  border-radius: 18px;
   background: var(--paper);
   color: var(--paper-ink);
   text-align: left;
   font: inherit;
   cursor: pointer;
   box-shadow: var(--shadow-sm);
-  transition: transform .2s, box-shadow .2s;
+  transition: translate .3s var(--ease-out), scale .15s ease-out, box-shadow .3s;
+  -webkit-tap-highlight-color: transparent;
+}
+.no-motion .welcome__song {
   animation: slide-up .6s ease both;
   animation-delay: calc(var(--i) * 90ms + 200ms);
 }
-.welcome__song:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+@media (hover: hover) {
+  .welcome__song:hover { translate: 0 -3px; box-shadow: var(--shadow-md); }
+  .welcome__song:hover .welcome__play { scale: 1.1; }
+}
+.welcome__song:active { translate: 0; scale: .96; }
 .welcome__song:focus-visible { outline: 3px solid var(--acc); outline-offset: 3px; }
-.welcome__song img { width: 58px; height: 58px; border-radius: 10px; object-fit: cover; }
+.welcome__song img { width: 58px; height: 58px; border-radius: 12px; object-fit: cover; }
 .welcome__song-text b { display: block; font-size: 17px; line-height: 1.2; }
-.welcome__song-text small { color: #7a4352; font-size: 14px; }
+.welcome__song-text small { color: #7d5058; font-size: 14px; }
 
 .welcome__play {
   display: grid;
@@ -73,10 +82,11 @@ body.is-locked { overflow: hidden; }
   height: 42px;
   border-radius: 50%;
   background: var(--acc);
+  transition: scale .3s var(--ease-out);
 }
-.welcome__play svg { width: 18px; height: 18px; fill: #fff; margin-left: 2px; }
+.welcome__play svg { width: 18px; height: 18px; fill: var(--on-acc); margin-left: 2px; }
 
-.welcome__note { margin: 22px 0 0; font-size: 14px; color: var(--soft); }
+.welcome__note { margin: 24px 0 0; font-size: 14px; color: var(--soft); }
 
 @keyframes heartbeat {
   0%, 100% { transform: scale(1); }

@@ -16,9 +16,10 @@ melany/
 ├── css/
 │   ├── variables.css          Colores, fuentes y sombras
 │   ├── base.css               Reset y estilos generales
-│   ├── components.css         Polaroid, botón y animaciones
+│   ├── components.css         Polaroid y botón
 │   └── sections/              Un archivo por sección
 │       ├── hero.css           Portada
+│       ├── intro.css          Frase que se enciende al bajar
 │       ├── timeline.css       Línea del tiempo
 │       ├── gallery.css        Galería y visor de fotos
 │       ├── letter.css         Sobre y carta
@@ -33,6 +34,8 @@ melany/
     │   ├── recuerdos.js       Momentos de la línea del tiempo y fotos de la galería
     │   └── canciones.js       Lista de canciones del reproductor
     └── modules/
+        ├── motion.js          GSAP, scroll suave (Lenis) y bloqueo de scroll
+        ├── animations.js      Animaciones de scroll de cada sección
         ├── welcome.js         Bienvenida: elegir canción para entrar
         ├── player.js          Reproductor flotante (isla)
         ├── timeline.js        Dibuja la línea del tiempo
@@ -40,8 +43,7 @@ melany/
         ├── lightbox.js        Visor de fotos (teclado y swipe)
         ├── letter.js          Abre el sobre
         ├── counter.js         Contador en vivo
-        ├── surprise.js        Revela el mensaje y la lluvia de corazones
-        └── reveal.js          Animación al hacer scroll
+        └── surprise.js        Botón magnético, corazones y mensaje secreto
 ```
 
 ## Cómo editar
@@ -54,8 +56,14 @@ melany/
 | Las canciones                       | `js/data/canciones.js` + MP3 en `assets/music/` |
 | La fecha del contador               | `js/config.js`                 |
 | Los colores                         | `css/variables.css`            |
+| La frase de la entrada              | `index.html` (`#intro-text`)   |
+| La velocidad de las animaciones     | `js/modules/animations.js`     |
 
 Para agregar una foto: guárdala en `assets/img/` con un número (por ejemplo `60.jpg`) y agrega `"60"` en `recuerdos.js`.
+
+## Animaciones
+
+Usa [GSAP](https://gsap.com) (ScrollTrigger y SplitText) y [Lenis](https://lenis.darkroom.engineering) desde un CDN. Si no cargan, o si el celular tiene activado "reducir movimiento", la página se ve completa pero sin animaciones.
 
 ## Probar en local
 

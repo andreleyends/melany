@@ -140,6 +140,7 @@
   border-top: 1px solid rgba(255, 255, 255, .1);
   max-height: 38svh;
   overflow-y: auto;
+  overscroll-behavior: contain;
 }
 .island__track {
   display: grid;
@@ -157,7 +158,9 @@
   text-align: left;
   cursor: pointer;
 }
-.island__track:hover { background: rgba(255, 255, 255, .07); }
+@media (hover: hover) {
+  .island__track:hover { background: rgba(255, 255, 255, .07); }
+}
 .island__track img { width: 42px; height: 42px; border-radius: 6px; object-fit: cover; }
 .island__track b { display: block; font-size: 14px; }
 .island__track small { font-size: 12px; color: var(--island-soft); }

@@ -2,38 +2,82 @@
    Portada
    ========================================================== */
 .hero {
+  position: relative;
   min-height: 100svh;
   display: grid;
   place-items: center;
   text-align: center;
-  padding: 48px 18px 72px;
-  background: radial-gradient(120% 70% at 50% 0%, var(--bg2), var(--bg));
+  padding: 64px 18px 96px;
+  background: var(--glow), var(--bg);
+  overflow: hidden;
 }
 
 .hero__stack {
   position: relative;
-  width: min(92vw, 520px);
-  height: min(92vw, 440px);
-  margin: 0 auto 28px;
+  width: min(88vw, 470px);
+  height: min(76vw, 360px);
+  margin: 0 auto 30px;
 }
-.hero__stack .polaroid { position: absolute; width: 56%; }
-.hero__stack .polaroid:nth-child(1) { left: 0;   top: 12%; transform: rotate(-9deg); }
-.hero__stack .polaroid:nth-child(2) { right: 0;  top: 4%;  transform: rotate(7deg); }
-.hero__stack .polaroid:nth-child(3) { left: 22%; top: 30%; transform: rotate(-1deg); z-index: 2; }
+.hero__stack .polaroid { position: absolute; width: 54%; will-change: transform; }
+.hero__stack .polaroid:nth-child(1) { left: 0;   top: 12%; rotate: -9deg; }
+.hero__stack .polaroid:nth-child(2) { right: 0;  top: 4%;  rotate: 7deg; }
+.hero__stack .polaroid:nth-child(3) { left: 23%; top: 28%; rotate: -1deg; z-index: 2; }
 
 .hero__title {
-  font-family: var(--font-hand);
-  font-weight: 700;
-  font-size: clamp(46px, 11vw, 84px);
-  line-height: 1;
-  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 330;
+  font-size: clamp(50px, 8vw, 108px);
+  line-height: .95;
+  letter-spacing: -.035em;
+  max-width: 11ch;
+  margin: 0 auto;
   text-wrap: balance;
 }
 
-.hero__for { font-size: 19px; color: var(--soft); margin: 12px 0 26px; }
+.hero__for { font-size: 18px; color: var(--soft); margin: 18px 0 30px; }
 .hero__name {
+  display: inline-block;
   color: var(--acc);
   font-family: var(--font-hand);
-  font-size: 32px;
+  font-size: 34px;
   font-weight: 700;
+  rotate: -3deg;
+}
+
+/* Indicador para bajar */
+.hero__scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  translate: -50% 0;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  font-size: 12px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+.hero__scroll i {
+  position: relative;
+  width: 1px;
+  height: 42px;
+  background: var(--line);
+  overflow: hidden;
+}
+.hero__scroll i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--acc);
+  animation: scroll-line 2s var(--ease-out) infinite;
+}
+@keyframes scroll-line {
+  0%   { transform: translateY(-100%); }
+  60%  { transform: translateY(0); }
+  100% { transform: translateY(100%); }
+}
+
+@media (max-height: 720px) {
+  .hero__stack { height: min(60vw, 300px); width: min(76vw, 380px); }
 }

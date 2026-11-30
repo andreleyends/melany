@@ -6,25 +6,36 @@
   color-scheme: light dark;
 
   /* Colores (claro, oscuro) */
-  --bg:        light-dark(#f7e4e2, #1d0a11);
-  --bg2:       light-dark(#efd2cf, #2a1019);
-  --ink:       light-dark(#3b0f1d, #f7dfe2);
-  --soft:      light-dark(#7a4352, #d8a9b4);
-  --acc:       light-dark(#d93a58, #ff6b84);
-  --acc-dark:  light-dark(#c42f4c, #e85571);
-  --paper:     light-dark(#fffaf8, #f6ece9);
-  --paper-ink: #3b0f1d;
+  --bg:        light-dark(#f8efe9, #160a0d);
+  --bg2:       light-dark(#f1dfd8, #221015);
+  --ink:       light-dark(#2b1318, #f5e6e3);
+  --soft:      light-dark(#7d5058, #c9a3aa);
+  --acc:       light-dark(#c73659, #ff6f8c);
+  --acc-dark:  light-dark(#a82848, #e5567a);
+  --paper:     light-dark(#fffaf6, #f8eeea);
+  --paper-ink: #2b1318;
+  --on-acc:    light-dark(#fff, #2b1318);   /* texto sobre el rosado: 5.1:1 claro, 6+:1 oscuro */
   --tape:      light-dark(rgba(255, 214, 140, .75), rgba(255, 214, 140, .55));
-  --line:      light-dark(#e2b5b6, #5a2333);
+  --line:      light-dark(#e3c3c0, #4a2630);
+
+  /* Fondo de luz suave (rosado y durazno) para portada, bienvenida y final */
+  --glow:
+    radial-gradient(55% 45% at 12% 18%, color-mix(in srgb, var(--acc) 16%, transparent), transparent 70%),
+    radial-gradient(45% 40% at 88% 12%, light-dark(rgba(246, 177, 131, .32), rgba(246, 140, 100, .12)), transparent 70%),
+    radial-gradient(70% 55% at 50% 105%, color-mix(in srgb, var(--acc) 12%, transparent), transparent 70%);
 
   /* Tipografía */
-  --font-hand: "Caveat", cursive;
-  --font-body: "Nunito", system-ui, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-hand:    "Caveat", cursive;
+  --font-body:    "DM Sans", system-ui, sans-serif;
 
   /* Sombras */
-  --shadow-sm: 0 6px 16px rgba(60, 10, 25, .15);
-  --shadow-md: 0 14px 30px rgba(60, 10, 25, .22), 0 2px 4px rgba(60, 10, 25, .15);
-  --shadow-lg: 0 18px 40px rgba(60, 10, 25, .2);
+  --shadow-sm: 0 6px 16px rgba(60, 10, 25, .14);
+  --shadow-md: 0 14px 30px rgba(60, 10, 25, .2), 0 2px 4px rgba(60, 10, 25, .12);
+  --shadow-lg: 0 24px 60px rgba(60, 10, 25, .22);
+
+  /* Curva de animación usada en todo el sitio */
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
 }
 
 :root[data-theme="light"] { color-scheme: light; }

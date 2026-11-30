@@ -4,6 +4,8 @@
 import { START_DATE } from "./config.js";
 import { MOMENTS, GALLERY } from "./data/recuerdos.js";
 import { SONGS } from "./data/canciones.js";
+import { initSmoothScroll } from "./modules/motion.js";
+import { initAnimations, playHeroIntro } from "./modules/animations.js";
 import { createPlayer } from "./modules/player.js";
 import { initWelcome } from "./modules/welcome.js";
 import { renderTimeline } from "./modules/timeline.js";
@@ -12,11 +14,12 @@ import { initLightbox } from "./modules/lightbox.js";
 import { initLetter } from "./modules/letter.js";
 import { initCounter } from "./modules/counter.js";
 import { initSurprise } from "./modules/surprise.js";
-import { initReveal } from "./modules/reveal.js";
+
+initSmoothScroll();
 
 // Música: primero elige canción, luego aparece la isla flotante
 const player = createPlayer(SONGS);
-initWelcome(SONGS, player);
+initWelcome(SONGS, player, { onLeave: playHeroIntro });
 
 renderTimeline(document.getElementById("timeline"), MOMENTS);
 renderGallery(document.getElementById("gallery"), GALLERY);
@@ -25,4 +28,4 @@ initLightbox(GALLERY);
 initLetter();
 initCounter(START_DATE);
 initSurprise();
-initReveal(); // al final, para que incluya lo que se acaba de dibujar
+initAnimations(); // al final, para que incluya lo que se acaba de dibujar

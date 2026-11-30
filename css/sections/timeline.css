@@ -1,88 +1,116 @@
 /* ==========================================================
    Línea del tiempo
    ========================================================== */
-.timeline { position: relative; max-width: 900px; margin: 0 auto; }
-.timeline::before {
+.timeline { position: relative; max-width: 960px; margin: 0 auto; }
+
+/* Línea punteada de fondo y línea que se llena al bajar */
+.timeline::before,
+.timeline__progress {
   content: "";
   position: absolute;
   left: 18px; top: 0; bottom: 0;
   width: 2px;
-  background: repeating-linear-gradient(var(--line) 0 8px, transparent 8px 16px);
 }
+.timeline::before { background: repeating-linear-gradient(var(--line) 0 8px, transparent 8px 16px); }
+.timeline__progress {
+  background: var(--acc);
+  transform-origin: top;
+  transform: scaleY(0);
+}
+.no-motion .timeline__progress { transform: none; }
 
-.moment { position: relative; padding-left: 52px; margin-bottom: 56px; }
-.moment::before {
-  content: "";
+.moment { position: relative; padding-left: 52px; margin-bottom: clamp(64px, 9vw, 110px); }
+.moment__dot {
   position: absolute;
   left: 10px; top: 6px;
+  z-index: 1;
   width: 18px; height: 18px;
   border-radius: 50%;
   background: var(--bg);
   border: 3px solid var(--acc);
 }
 
-.moment__date  { font-family: var(--font-hand); font-size: 24px; color: var(--acc); line-height: 1; }
-.moment__title { font-family: var(--font-hand); font-size: 34px; line-height: 1.1; margin: 2px 0 6px; }
-.moment__text  { margin: 0 0 18px; max-width: 32em; }
+.moment__date  { font-family: var(--font-hand); font-size: 26px; color: var(--acc); line-height: 1; }
+.moment__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(28px, 3.4vw, 38px);
+  line-height: 1.08;
+  letter-spacing: -.015em;
+  margin: 6px 0 10px;
+}
+.moment__text  { margin: 0 0 24px; max-width: 32em; color: color-mix(in srgb, var(--ink) 85%, transparent); }
 
 .moment__photos { display: flex; flex-wrap: wrap; gap: 18px; }
 .moment__photos .polaroid {
   width: min(44%, 210px);
   cursor: zoom-in;
-  transition: transform .3s;
+  transition: scale .4s var(--ease-out), box-shadow .4s;
+  -webkit-tap-highlight-color: transparent;
 }
 .moment__photos .polaroid img { aspect-ratio: 4 / 5; }
-.moment__photos .polaroid:nth-child(odd)  { transform: rotate(-3deg); }
-.moment__photos .polaroid:nth-child(even) { transform: rotate(2.5deg); }
-.moment__photos .polaroid:hover { transform: rotate(0) scale(1.04); z-index: 3; }
+.moment__photos .polaroid:nth-child(odd)  { rotate: -3deg; }
+.moment__photos .polaroid:nth-child(even) { rotate: 2.5deg; }
+@media (hover: hover) {
+  .moment__photos .polaroid:hover { scale: 1.05; z-index: 3; box-shadow: var(--shadow-lg); }
+}
+.moment__photos .polaroid:active { scale: .96; }
 .moment__photos .polaroid:focus-visible { outline: 3px solid var(--acc); outline-offset: 3px; }
 
 /* Momento destacado (el día que se hicieron novios) */
-.moment--featured::before {
+.moment--featured .moment__dot {
   width: 26px; height: 26px;
   left: 6px; top: 2px;
   background: var(--acc);
-  border-color: var(--acc);
+  box-shadow: 0 0 0 8px color-mix(in srgb, var(--acc) 18%, transparent);
 }
 .moment--featured .moment__card {
   background: var(--bg2);
-  border-radius: 18px;
-  padding: 22px 20px 26px;
+  border-radius: 24px;
+  padding: 30px 22px 34px;
   margin-left: -8px;
 }
-.moment--featured .moment__title { font-size: 42px; color: var(--acc); }
+.moment--featured .moment__title { font-size: clamp(38px, 5.6vw, 64px); font-style: italic; color: var(--acc); }
+.moment--featured .moment__photos { gap: 22px; }
 
 .timeline__divider {
   font-family: var(--font-hand);
-  font-size: 26px;
+  font-size: 30px;
   color: var(--soft);
   padding-left: 52px;
-  margin: -20px 0 40px;
+  margin: -30px 0 56px;
 }
 
 /* Pantallas anchas: los momentos alternan de lado */
 @media (min-width: 760px) {
-  .timeline::before { left: 50%; margin-left: -1px; }
+  .timeline::before,
+  .timeline__progress { left: 50%; margin-left: -1px; }
 
-  .moment { width: 50%; padding: 0 46px 0 0; text-align: right; }
-  .moment::before { left: auto; right: -9px; }
+  .moment { width: 50%; padding: 0 52px 0 0; text-align: right; margin-bottom: 0; }
+  /* Cada momento empieza a la altura de las fotos del anterior, en zigzag */
+  .moment + .moment:not(.moment--featured) { margin-top: -90px; }
+  .moment--featured { margin: 40px 0 90px; }
+  .moment--featured + .moment { margin-top: 0 !important; }
+  .moment:not(.moment--featured) + .timeline__divider { margin-top: 90px; }
+  .moment__dot { left: auto; right: -9px; }
   .moment .moment__photos { justify-content: flex-end; }
   .moment .moment__text { margin-left: auto; }
 
-  .moment:nth-of-type(even) { margin-left: 50%; padding: 0 0 0 46px; text-align: left; }
-  .moment:nth-of-type(even)::before { right: auto; left: -9px; }
+  .moment:nth-of-type(even) { margin-left: 50%; padding: 0 0 0 52px; text-align: left; }
+  .moment:nth-of-type(even) .moment__dot { right: auto; left: -9px; }
   .moment:nth-of-type(even) .moment__photos { justify-content: flex-start; }
   .moment:nth-of-type(even) .moment__text { margin-left: 0; }
 
   .moment--featured,
   .moment--featured:nth-of-type(even) { width: 100%; margin-left: 0; padding: 0; text-align: center; }
-  .moment--featured::before,
-  .moment--featured:nth-of-type(even)::before { left: 50%; right: auto; margin-left: -13px; top: -34px; }
-  .moment--featured .moment__card { margin: 0 auto; max-width: 760px; }
+  .moment--featured .moment__dot,
+  .moment--featured:nth-of-type(even) .moment__dot { left: 50%; right: auto; margin-left: -13px; top: -44px; }
+  .moment--featured .moment__card { position: relative; z-index: 1; margin: 0 auto; max-width: 880px; padding: 44px 40px 48px; }
   .moment--featured .moment__photos,
   .moment--featured:nth-of-type(even) .moment__photos { justify-content: center; }
+  .moment--featured .moment__photos .polaroid { width: min(30%, 220px); }
   .moment--featured .moment__text,
-  .moment--featured:nth-of-type(even) .moment__text { margin: 0 auto 18px; }
+  .moment--featured:nth-of-type(even) .moment__text { margin: 0 auto 30px; }
 
-  .timeline__divider { text-align: center; padding: 0; }
+  .timeline__divider { text-align: center; padding: 0; position: relative; z-index: 1; }
 }

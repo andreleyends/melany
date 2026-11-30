@@ -4,57 +4,91 @@
 .envelope {
   position: relative;
   display: block;
-  width: min(92vw, 460px);
+  width: min(92vw, 480px);
   aspect-ratio: 1.55;
-  margin: 0 auto;
+  margin: 150px auto 0;
   padding: 0;
   border: 0;
   background: none;
   cursor: pointer;
+  perspective: 1000px;
+  transition: translate .4s var(--ease-out);
 }
+@media (hover: hover) {
+  .envelope:hover { translate: 0 -4px; }
+}
+.envelope:focus-visible { outline: 3px solid var(--acc); outline-offset: 6px; border-radius: 12px; }
 .envelope[hidden] { display: none; }
+
+.envelope__back,
 .envelope__body {
   position: absolute;
   inset: 0;
+  border-radius: 12px;
+}
+.envelope__back { background: var(--acc-dark); }
+/* Frente del sobre con forma de bolsillo */
+.envelope__body {
+  z-index: 2;
   background: var(--acc);
-  border-radius: 10px;
-  box-shadow: 0 16px 36px rgba(120, 20, 45, .3);
+  clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%);
+  box-shadow: 0 18px 40px rgba(120, 20, 45, .3);
+}
+/* Papel que asoma al abrir */
+.envelope__paper {
+  position: absolute;
+  inset: 8% 6% 6%;
+  z-index: 1;
+  display: grid;
+  place-items: start center;
+  padding-top: 8%;
+  border-radius: 6px;
+  background: var(--paper) repeating-linear-gradient(transparent 0 25px, #f0d3d3 25px 26px);
+  color: var(--paper-ink);
+  font: 700 28px var(--font-hand);
 }
 .envelope__flap {
   position: absolute;
-  inset: 0 0 40% 0;
-  z-index: 2;
-  background: var(--acc-dark);
+  inset: 0 0 42% 0;
+  z-index: 3;
+  background: color-mix(in srgb, var(--acc-dark) 85%, #000);
   clip-path: polygon(0 0, 100% 0, 50% 100%);
-  border-radius: 10px 10px 0 0;
+  border-radius: 12px 12px 0 0;
   transform-origin: top;
-  transition: transform .6s;
 }
+.no-motion .envelope__flap { transition: transform .6s; }
 .envelope__seal {
   position: absolute;
   left: 50%; top: 52%;
-  width: 56px; height: 56px;
-  margin: -28px;
-  z-index: 3;
+  width: 58px; height: 58px;
+  margin: -29px;
+  z-index: 4;
   transition: opacity .3s;
+  animation: seal-pulse 2.4s ease-in-out infinite;
 }
 .envelope__hint {
   position: absolute;
-  inset: auto 0 14px;
-  z-index: 3;
+  inset: auto 0 16px;
+  z-index: 4;
   color: #fff;
-  font: 700 15px var(--font-body);
+  font: 600 15px var(--font-body);
   text-align: center;
 }
-.envelope.is-open .envelope__flap { transform: rotateX(180deg); }
+/* Sin GSAP: abrir con transición CSS */
+.envelope.is-open .envelope__flap { transform: scaleY(-1); }
 .envelope.is-open .envelope__seal,
 .envelope.is-open .envelope__hint { opacity: 0; }
 
+@keyframes seal-pulse {
+  0%, 100% { scale: 1; }
+  50% { scale: 1.08; }
+}
+
 .letter {
   display: none;
-  max-width: 620px;
+  max-width: 640px;
   margin: 0 auto;
-  padding: clamp(26px, 5vw, 48px);
+  padding: clamp(28px, 5vw, 56px);
   border-radius: 6px;
   background: var(--paper) repeating-linear-gradient(transparent 0 33px, #f0d3d3 33px 34px);
   color: var(--paper-ink);
@@ -62,7 +96,11 @@
   font-family: var(--font-hand);
   font-size: 25px;
   line-height: 34px;
+  rotate: -.6deg;
 }
-.letter.is-open { display: block; animation: slide-up .7s ease both; }
+.letter.is-open { display: block; }
+.no-motion .letter.is-open { animation: slide-up .7s ease both; }
 .letter p { margin: 0 0 34px; }
+.letter:focus { outline: none; }
+.letter:focus-visible { outline: 3px solid var(--acc); outline-offset: 4px; }
 .letter__sign { text-align: right; margin: 0 !important; }
