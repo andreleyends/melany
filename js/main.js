@@ -29,3 +29,8 @@ initLetter();
 initCounter(START_DATE);
 initSurprise();
 initAnimations(); // al final, para que incluya lo que se acaba de dibujar
+
+// Permite instalarla como app (ver sw.js: siempre busca la versión más nueva)
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+}

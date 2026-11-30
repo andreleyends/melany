@@ -9,8 +9,12 @@ Página web hecha para Melany: bienvenida para elegir canción, reproductor flot
 ```
 melany/
 ├── index.html                 Estructura de la página (portada, secciones, carta, mensaje)
+├── manifest.webmanifest       Nombre e íconos para instalarla como app
+├── sw.js                      Service worker: app instalable que siempre busca la versión nueva
 ├── assets/
 │   ├── favicon.svg            Ícono de la pestaña
+│   ├── share.jpg              Imagen que sale al compartir el link (1200×630)
+│   ├── icons/                 Íconos de la app (180, 192 y 512 px)
 │   ├── img/                   Fotos optimizadas (NN.jpg)
 │   └── music/                 Canciones (MP3, 128 kbps)
 ├── css/
@@ -36,6 +40,7 @@ melany/
     └── modules/
         ├── motion.js          GSAP, scroll suave (Lenis) y bloqueo de scroll
         ├── animations.js      Animaciones de scroll de cada sección
+        ├── dither.js          Efecto de puntitos de la foto que se revela
         ├── welcome.js         Bienvenida: elegir canción para entrar
         ├── player.js          Reproductor flotante (isla)
         ├── timeline.js        Dibuja la línea del tiempo
@@ -60,6 +65,14 @@ melany/
 | La velocidad de las animaciones     | `js/modules/animations.js`     |
 
 Para agregar una foto: guárdala en `assets/img/` con un número (por ejemplo `60.jpg`) y agrega `"60"` en `recuerdos.js`.
+
+## Compartir e instalar como app
+
+- **Al compartir el link** (WhatsApp, Instagram…) sale la imagen `assets/share.jpg` con el título. WhatsApp guarda la vista previa un tiempo, así que si cambias la imagen puede tardar en verse la nueva.
+- **Instalar en el celular:**
+  - Android (Chrome): menú ⋮ → *Agregar a la pantalla principal* / *Instalar app*.
+  - iPhone (Safari): botón Compartir → *Agregar a inicio*.
+- **Se actualiza sola:** `sw.js` siempre pide primero la versión más nueva a internet y solo usa la copia guardada si no hay señal. Las fotos y cambios que subas aparecen la próxima vez que se abra, sin reinstalar.
 
 ## Animaciones
 
