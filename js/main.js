@@ -1,7 +1,8 @@
 // ==========================================================
 // Punto de entrada: arma la página y activa cada sección
 // ==========================================================
-import { START_DATE } from "./config.js";
+import { START_DATE, UNLOCK_DATE } from "./config.js";
+import { initLock } from "./modules/lock.js";
 import { MOMENTS, GALLERY } from "./data/recuerdos.js";
 import { SONGS } from "./data/canciones.js";
 import { initSmoothScroll } from "./modules/motion.js";
@@ -29,6 +30,9 @@ initLetter();
 initCounter(START_DATE);
 initSurprise();
 initAnimations(); // al final, para que incluya lo que se acaba de dibujar
+
+// Bloqueado hasta el aniversario: la portada se anima borrosa detrás del contador
+initLock(UNLOCK_DATE, { onLocked: playHeroIntro });
 
 // Permite instalarla como app (ver sw.js: siempre busca la versión más nueva)
 if ("serviceWorker" in navigator) {

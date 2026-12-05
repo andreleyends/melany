@@ -1,0 +1,57 @@
+/* ==========================================================
+   Bloqueo hasta el aniversario: cuenta regresiva sobre la
+   portada borrosa
+   ========================================================== */
+.lock {
+  position: fixed;
+  inset: 0;
+  z-index: 120; /* encima de la bienvenida */
+  display: grid;
+  place-items: center;
+  padding: 24px 18px;
+  overflow-y: auto;
+  background: color-mix(in srgb, var(--bg) 35%, transparent);
+  transition: opacity .9s ease;
+}
+.lock[hidden] { display: none; }
+.lock.is-leaving { opacity: 0; pointer-events: none; }
+
+/* Mientras está bloqueado: se ve la portada, borrosa, y la bienvenida espera */
+.album-locked .welcome { visibility: hidden; }
+.album-locked :is(header, main, footer) {
+  filter: blur(9px) saturate(.9);
+  transition: filter 1.2s ease;
+}
+
+.lock__card {
+  width: min(100%, 560px);
+  padding: clamp(32px, 6vw, 52px) clamp(20px, 5vw, 44px);
+  border-radius: 28px;
+  background: color-mix(in srgb, var(--paper) 86%, transparent);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+  color: var(--paper-ink);
+  animation: slide-up 1s var(--ease-out) both;
+}
+
+.lock__heart {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 10px;
+  fill: #c73659;
+  animation: heartbeat 1.6s ease-in-out infinite;
+}
+.lock__kicker { margin: 0; font: 700 28px var(--font-hand); color: #c73659; }
+.lock__title {
+  margin: 6px 0 26px;
+  font-family: var(--font-display);
+  font-weight: 350;
+  font-size: clamp(32px, 7vw, 48px);
+  line-height: 1.02;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.lock__title em { font-style: italic; color: #c73659; }
+.lock .counter__unit { box-shadow: 0 6px 16px rgba(60, 10, 25, .1); }
+.lock__note { margin: 24px auto 0; max-width: 28em; color: #7d5058; text-wrap: balance; }
