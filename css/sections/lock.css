@@ -54,4 +54,3 @@
 }
 .lock__title em { font-style: italic; color: #c73659; }
 .lock .counter__unit { box-shadow: 0 6px 16px rgba(60, 10, 25, .1); }
-.lock__note { margin: 24px auto 0; max-width: 28em; color: #7d5058; text-wrap: balance; }
