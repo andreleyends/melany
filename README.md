@@ -1,6 +1,6 @@
 # Nuestro álbum de recuerdos
 
-Página web hecha para Melany: bienvenida para elegir canción, reproductor flotante, línea del tiempo, galería, carta, contador de días juntos y una sorpresa al final.
+Página web hecha para Melany: bienvenida para elegir canción, reproductor flotante, línea del tiempo, galería, carta y contador de días juntos.
 
 **Link:** https://andreleyends.github.io/melany/
 
@@ -30,12 +30,15 @@ melany/
 │       ├── counter.css        Contador
 │       ├── welcome.css        Pantalla de bienvenida (elegir canción)
 │       ├── player.css         Reproductor flotante tipo isla
-│       └── surprise.css       Mensaje secreto y corazones
+│       ├── lock.css           Bloqueo con cuenta regresiva
+│       ├── mapa.css           Mapa de nuestros lugares
+│       └── cartitas.css       Cartitas "Ábrela cuando…"
 └── js/
     ├── main.js                Punto de entrada: arma la página
     ├── config.js              Fecha de inicio y ruta de las fotos
     ├── data/
     │   ├── recuerdos.js       Momentos de la línea del tiempo y fotos de la galería
+    │   ├── cartitas.js        Textos de las cartitas "Ábrela cuando…"
     │   └── canciones.js       Lista de canciones del reproductor
     └── modules/
         ├── motion.js          GSAP, scroll suave (Lenis) y bloqueo de scroll
@@ -47,8 +50,11 @@ melany/
         ├── gallery.js         Dibuja la galería
         ├── lightbox.js        Visor de fotos (teclado y swipe)
         ├── letter.js          Abre el sobre
-        ├── counter.js         Contador en vivo
-        └── surprise.js        Botón magnético, corazones y mensaje secreto
+        ├── counter.js         Contador en vivo y próximo aniversario
+        ├── aniversario.js     Cálculo de los días que faltan para cada día 20
+        ├── mapa.js            Mapa de lugares (camino que se dibuja)
+        ├── cartitas.js        Sobres que se abren
+        └── lock.js            Bloqueo hasta el aniversario (?andre para saltarlo)
 ```
 
 ## Cómo editar
@@ -57,7 +63,10 @@ melany/
 |-------------------------------------|--------------------------------|
 | Un recuerdo o agregar uno nuevo     | `js/data/recuerdos.js`         |
 | Las fotos de la galería             | `js/data/recuerdos.js` (`GALLERY`) |
-| La carta o el mensaje secreto       | `index.html`                   |
+| Las fotos de Molly                  | `js/data/recuerdos.js` (`MOLLY`) |
+| Los lugares del mapa                | `js/data/recuerdos.js` (`place` en cada momento) |
+| Las cartitas "Ábrela cuando…"       | `js/data/cartitas.js`          |
+| La carta                            | `index.html`                   |
 | Las canciones                       | `js/data/canciones.js` + MP3 en `assets/music/` |
 | La fecha del contador               | `js/config.js`                 |
 | Los colores                         | `css/variables.css`            |

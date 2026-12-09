@@ -34,3 +34,11 @@
   .counter { gap: 8px; }
   .counter__unit { padding: 18px 4px 14px; border-radius: 14px; }
 }
+
+/* Próximo aniversario */
+.counter__next {
+  margin: 10px auto 0;
+  text-align: center;
+  font: 700 clamp(24px, 3vw, 30px) var(--font-hand);
+  color: var(--acc);
+}

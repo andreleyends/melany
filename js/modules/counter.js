@@ -4,14 +4,20 @@
 // sección y los segundos "caen" en cada cambio.
 // ==========================================================
 import { animated, gsap } from "./motion.js";
+import { monthsBetween, nextMonthiversary } from "./aniversario.js";
 
 const pad = (n) => String(n).padStart(2, "0");
+const meses = (m) => `${m} ${m === 1 ? "mes" : "meses"}`;
 
-/** Meses completos entre dos fechas. */
-function monthsBetween(start, now) {
-  let months = (now.getFullYear() - start.getFullYear()) * 12 + (now.getMonth() - start.getMonth());
-  if (now.getDate() < start.getDate()) months--;
-  return Math.max(0, months);
+/** Texto del próximo aniversario, y aviso en la portada si es hoy. */
+function showNextAnniversary(startDate) {
+  const { months, days, isToday } = nextMonthiversary(startDate);
+  document.getElementById("count-next").textContent = isToday
+    ? `¡Hoy cumplimos ${meses(months)}!`
+    : `Faltan ${days} ${days === 1 ? "día" : "días"} para nuestros ${meses(months)}`;
+  const badge = document.getElementById("hero-badge");
+  badge.hidden = !isToday;
+  badge.textContent = `Hoy cumplimos ${meses(months)}`;
 }
 
 export function initCounter(startDate) {
@@ -36,8 +42,11 @@ export function initCounter(startDate) {
     if (animated) gsap.fromTo(el.seconds, { yPercent: -45, opacity: 0.2 }, { yPercent: 0, opacity: 1, duration: 0.45, ease: "power3.out" });
 
     const m = monthsBetween(startDate, new Date());
-    if (m > 0) el.since.textContent = `${sinceText} · ${m} ${m === 1 ? "mes" : "meses"} contigo`;
+    if (m > 0) el.since.textContent = `${sinceText} · ${meses(m)} contigo`;
   };
+
+  showNextAnniversary(startDate);
+  setInterval(() => showNextAnniversary(startDate), 60_000); // por si pasa la medianoche con la página abierta
 
   tick();
   setInterval(tick, 1000);

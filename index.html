@@ -43,10 +43,11 @@
   <link rel="stylesheet" href="css/sections/gallery.css">
   <link rel="stylesheet" href="css/sections/letter.css">
   <link rel="stylesheet" href="css/sections/counter.css">
-  <link rel="stylesheet" href="css/sections/surprise.css">
   <link rel="stylesheet" href="css/sections/welcome.css">
   <link rel="stylesheet" href="css/sections/player.css">
   <link rel="stylesheet" href="css/sections/lock.css">
+  <link rel="stylesheet" href="css/sections/mapa.css">
+  <link rel="stylesheet" href="css/sections/cartitas.css">
 
   <!-- Animaciones: GSAP + ScrollTrigger + SplitText y scroll suave con Lenis.
        Si no cargan (sin internet), la página funciona igual pero sin animaciones. -->
@@ -122,6 +123,7 @@
         <div class="polaroid"><img src="assets/img/44.jpg" alt=""><span class="polaroid__caption">20 · 09</span></div>
         <div class="polaroid"><img src="assets/img/18.jpg" alt=""><span class="polaroid__caption">nosotros</span></div>
       </div>
+      <p class="hero__badge" id="hero-badge" hidden></p>
       <h1 class="hero__title">Nuestro álbum de <em>recuerdos</em></h1>
       <p class="hero__for">Hecho con todo mi cariño para <span class="hero__name">Melany</span></p>
       <a class="btn" href="#frase">
@@ -151,6 +153,23 @@
       <h2 class="section-title">Nuestra <em>historia</em></h2>
       <p class="section-sub reveal">Cada foto es una página. Toca cualquiera para verla en grande.</p>
       <div class="timeline" id="timeline"><!-- se llena desde js/data/recuerdos.js --></div>
+    </section>
+
+    <!-- ===================== Molly ===================== -->
+    <section class="band band--alt" id="molly">
+      <h2 class="section-title">Y Molly, la <em>consentida</em></h2>
+      <p class="section-sub reveal">Llegó dos días después de que fuéramos novios: chiquita, curiosa y la más consentida de los tres.</p>
+      <div class="moment__photos molly reveal" id="molly-photos"><!-- se llena desde js/data/recuerdos.js (MOLLY) --></div>
+    </section>
+
+    <!-- ===================== Mapa de nuestros lugares ===================== -->
+    <section class="band" id="lugares">
+      <h2 class="section-title">Nuestros <em>lugares</em></h2>
+      <p class="section-sub reveal">El camino que llevamos recorrido juntos. Toca un corazón.</p>
+      <div class="places">
+        <div class="map reveal" id="map"><!-- se dibuja desde js/data/recuerdos.js (los momentos con "place") --></div>
+        <div class="map-card" id="map-card" aria-live="polite"></div>
+      </div>
     </section>
 
     <!-- ===================== Galería ===================== -->
@@ -184,8 +203,15 @@
       </div>
     </section>
 
+    <!-- ===================== Cartitas "Ábrela cuando…" ===================== -->
+    <section class="band band--alt" id="cartitas">
+      <h2 class="section-title">Ábrela <em>cuando…</em></h2>
+      <p class="section-sub reveal">Cartitas para los días que las necesites. Abre solo la que toca.</p>
+      <div class="notes" id="notes"><!-- se llena desde js/data/cartitas.js --></div>
+    </section>
+
     <!-- ===================== Contador ===================== -->
-    <section class="band band--alt" id="contador">
+    <section class="band" id="contador">
       <h2 class="section-title">Juntos desde <em>hace…</em></h2>
       <p class="section-sub reveal">Y el contador no va a parar.</p>
       <div class="counter reveal">
@@ -195,28 +221,23 @@
         <div class="counter__unit"><b class="counter__value" id="count-seconds">00</b><span class="counter__label">segundos</span></div>
       </div>
       <p class="counter__since reveal" id="count-since">desde el 20 de septiembre de 2026</p>
-    </section>
-
-    <!-- ===================== Sorpresa ===================== -->
-    <section class="band surprise" id="sorpresa">
-      <h2 class="section-title">Una última <em>cosita…</em></h2>
-      <p class="section-sub reveal">Hay algo que quiero decirte. Solo tienes que tocar el botón.</p>
-      <div class="magnet reveal">
-        <button class="btn btn--big" id="reveal-btn" type="button">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 8.3a4.2 4.2 0 0 1 7.5 2.5C19.5 16.4 12 21 12 21z"/></svg>
-          <span>Tócame</span>
-        </button>
-      </div>
-      <div class="secret" id="secret">
-        <h3 class="secret__title">Perdóname por lo de hoy, mi amor</h3>
-        <p>No me gusta cuando estamos mal, y menos saber que yo te hice sentir así. Eres de lo más bonito que tengo y no quiero que un mal momento opaque todo lo lindo que hemos construido.</p>
-        <p>Prometo escucharte más, cuidarte mejor y no dejar que el orgullo gane nunca entre nosotros.</p>
-        <p><b>¿Me das un abrazo y seguimos llenando este álbum juntos?</b></p>
-      </div>
+      <p class="counter__next reveal" id="count-next"></p>
     </section>
   </main>
 
   <footer class="footer">con amor, para Melany</footer>
+
+  <!-- ===================== Cartita abierta ===================== -->
+  <dialog class="note-dialog" id="note-dialog" aria-labelledby="note-dialog-title" data-lenis-prevent>
+    <div class="note-dialog__veil"></div>
+    <article class="note-sheet">
+      <button class="note-sheet__close" type="button" aria-label="Cerrar cartita">&times;</button>
+      <p class="note-sheet__when">Ábrela cuando…</p>
+      <h3 class="note-sheet__what" id="note-dialog-title"></h3>
+      <div class="note-sheet__body"></div>
+      <p class="note-sheet__sign">Te quiero,<br>Andre</p>
+    </article>
+  </dialog>
 
   <!-- ===================== Visor de fotos ===================== -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada">

@@ -3,18 +3,20 @@
 // ==========================================================
 import { START_DATE, UNLOCK_DATE } from "./config.js";
 import { initLock } from "./modules/lock.js";
-import { MOMENTS, GALLERY } from "./data/recuerdos.js";
+import { MOMENTS, GALLERY, MOLLY } from "./data/recuerdos.js";
 import { SONGS } from "./data/canciones.js";
+import { CARTITAS } from "./data/cartitas.js";
 import { initSmoothScroll } from "./modules/motion.js";
 import { initAnimations, playHeroIntro } from "./modules/animations.js";
 import { createPlayer } from "./modules/player.js";
 import { initWelcome } from "./modules/welcome.js";
-import { renderTimeline } from "./modules/timeline.js";
+import { renderTimeline, photoButton } from "./modules/timeline.js";
 import { renderGallery } from "./modules/gallery.js";
 import { initLightbox } from "./modules/lightbox.js";
 import { initLetter } from "./modules/letter.js";
 import { initCounter } from "./modules/counter.js";
-import { initSurprise } from "./modules/surprise.js";
+import { initMap } from "./modules/mapa.js";
+import { initCartitas } from "./modules/cartitas.js";
 
 initSmoothScroll();
 
@@ -24,11 +26,13 @@ initWelcome(SONGS, player, { onLeave: playHeroIntro });
 
 renderTimeline(document.getElementById("timeline"), MOMENTS);
 renderGallery(document.getElementById("gallery"), GALLERY);
+document.getElementById("molly-photos").innerHTML = MOLLY.map((id, i) => photoButton(id, i, MOLLY, "Molly")).join("");
 
+initMap(MOMENTS);
+initCartitas(CARTITAS);
 initLightbox(GALLERY);
 initLetter();
 initCounter(START_DATE);
-initSurprise();
 initAnimations(); // al final, para que incluya lo que se acaba de dibujar
 
 // Bloqueado hasta el aniversario: la portada se anima borrosa detrás del contador

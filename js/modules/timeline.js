@@ -3,7 +3,7 @@
 // ==========================================================
 import { photo } from "../config.js";
 
-const photoButton = (id, i, list, title) => `
+export const photoButton = (id, i, list, title) => `
   <button class="polaroid" type="button" data-photo="${id}" aria-label="Ver foto ${i + 1} de «${title}» en grande">
     <img loading="lazy" src="${photo(id)}" alt="">
   </button>`;

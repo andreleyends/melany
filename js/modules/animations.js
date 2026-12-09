@@ -34,7 +34,7 @@ function buildHeroIntro() {
       ease: "back.out(1.2)",
     })
     .from(title.chars, { yPercent: 110, duration: 1.2, stagger: 0.025 }, "-=1.1")
-    .from([".hero__for", ".hero .btn", ".hero__scroll"], { y: 24, opacity: 0, duration: 1, stagger: 0.12 }, "-=0.9");
+    .from([".hero__badge", ".hero__for", ".hero .btn", ".hero__scroll"], { y: 24, opacity: 0, duration: 1, stagger: 0.12 }, "-=0.9");
 
   if (heroPending) heroIntro.play();
 

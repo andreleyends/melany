@@ -81,3 +81,17 @@
 @media (max-height: 720px) {
   .hero__stack { height: min(60vw, 300px); width: min(76vw, 380px); }
 }
+
+/* Aviso que solo aparece cada día 20 */
+.hero__badge {
+  display: inline-block;
+  margin: 0 0 14px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: var(--acc);
+  color: var(--on-acc);
+  font: 700 22px var(--font-hand);
+  box-shadow: var(--shadow-sm);
+  rotate: -2deg;
+}
+.hero__badge[hidden] { display: none; }
